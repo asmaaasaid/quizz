@@ -1,0 +1,16 @@
+<section class="vh-100 bg-primary-subtle d-flex justify-content-center align-items-center flex-column">
+    <h2 class="mb-4 text-uppercase ">Quizz App</h2>
+    <div class="bg-light p-5 shadow w-50  text-capitalize">
+        <div class="" *ngIf="!showResult">
+              <h4>question {{currentQuestionIndex+1}} of {{questions.length}}</h4>
+              <h5 class="my-4">{{questions[currentQuestionIndex].question}}</h5>
+              <button (click)="checkAnswer(true)" class="btn btn-outline-success text-capitalize fw-semibold  py-1 me-2">true</button>
+              <button (click)="checkAnswer(false)" class="btn btn-outline-danger text-capitalize  py-1 fw-semibold">false</button>
+        </div>
+
+        <div *ngIf="showResult">
+            <h5>your score: {{score}} / {{questions.length}}</h5>
+            <button (click)="restartQuizz()" class="btn btn-warning text-capitalize text-light">restart</button>
+        </div>
+    </div>
+</section>
